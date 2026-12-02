@@ -1,18 +1,18 @@
-#include "../include/data_loader.hpp"
+#include "../include/loader.hpp"
 
 #include <fstream>
 #include <iostream>
 #include <sstream>
 
-std::vector<ArmorTarget> load_targets(const std::string& file_path)
+std::vector<Point3D> load_points(const std::string& file_path)
 {
-  std::vector<ArmorTarget> targets;
+  std::vector<Point3D> points;
   std::ifstream fin(file_path.c_str());
   if (!fin.is_open())
   {
     std::cerr << "[ERROR] 无法打开数据文件: " << file_path
               << " (请检查当前目录与文件路径)\n";
-    return targets;
+    return points;
   }
 
   std::string line;
@@ -23,11 +23,11 @@ std::vector<ArmorTarget> load_targets(const std::string& file_path)
       continue;
     }
     std::istringstream iss(line);
-    ArmorTarget t;
-    if (iss >> t.name >> t.pos.x >> t.pos.y >> t.pos.z >> t.vel.x >> t.vel.y >> t.vel.z)
+    Point3D p;
+    if (iss >> p.label >> p.x >> p.y >> p.z)
     {
-      targets.push_back(t);
+      points.push_back(p);
     }
   }
-  return targets;
+  return points;
 }

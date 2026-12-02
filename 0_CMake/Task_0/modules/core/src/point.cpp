@@ -1,4 +1,4 @@
-#include "../include/types.hpp"
+#include "../include/point.hpp"
 
 #include <iomanip>
 #include <sstream>

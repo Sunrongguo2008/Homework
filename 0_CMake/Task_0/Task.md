@@ -159,8 +159,8 @@ target_link_libraries(my_app PRIVATE base_lib helper_lib)
 ```
 ========== Point Set Analyzer ==========
 Loaded points : 4
-Centroid      : (1.50, 2.00, 1.00)
-Avg norm      : 3.16
+Centroid      : (1.50, 2.00, 0.50)
+Avg norm      : 3.33
 Bounding box  : min=(-1.00, 0.00, -1.00), max=(4.00, 4.00, 3.00)
 Box diagonal  : 7.55
 
